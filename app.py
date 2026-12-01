@@ -14,6 +14,139 @@ FREE_SHIPPING_THRESHOLD = 5000
 ORDER_STEPS = ["Placed", "Packed", "Shipped", "Delivered"]
 DATA_PATH = Path(__file__).parent / "data" / "products.json"
 
+DEFAULT_PRODUCTS = [
+    {
+        "id": "noir-001",
+        "name": "Obsidian Wool Overcoat",
+        "category": "Outerwear",
+        "price": 12490,
+        "old_price": 15990,
+        "rating": 4.9,
+        "stock": 4,
+        "tag": "Editorial Drop",
+        "sizes": ["S", "M", "L", "XL"],
+        "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=80",
+        "description": "Double-breasted tailored silhouette crafted from heavyweight brushed wool blend with satin lining and sharp notch lapels."
+    },
+    {
+        "id": "noir-002",
+        "name": "Monolith Leather Moto Jacket",
+        "category": "Outerwear",
+        "price": 14990,
+        "old_price": 18500,
+        "rating": 4.9,
+        "stock": 3,
+        "tag": "Limited",
+        "sizes": ["S", "M", "L", "XL"],
+        "image": "https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=80",
+        "description": "Supple matte full-grain calfskin jacket with gunmetal asymmetrical zip hardware and articulated sleeves."
+    },
+    {
+        "id": "noir-003",
+        "name": "Vanguard Oversized Heavy Tee",
+        "category": "Essentials",
+        "price": 2490,
+        "old_price": 3200,
+        "rating": 4.8,
+        "stock": 18,
+        "tag": "Bestseller",
+        "sizes": ["S", "M", "L", "XL"],
+        "image": "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80",
+        "description": "320 GSM combed organic cotton jersey with dropped shoulders, structured rib collar, and garment-dyed charcoal finish."
+    },
+    {
+        "id": "noir-004",
+        "name": "Aether Sculpted Knit Sweater",
+        "category": "Essentials",
+        "price": 4890,
+        "old_price": 5990,
+        "rating": 4.7,
+        "stock": 9,
+        "tag": "New",
+        "sizes": ["S", "M", "L", "XL"],
+        "image": "https://images.unsplash.com/photo-1614975059251-992f11792b9f?auto=format&fit=crop&w=900&q=80",
+        "description": "Fine-gauge merino-cashmere rib knit engineered for thermal balance and minimalist drape."
+    },
+    {
+        "id": "noir-005",
+        "name": "Eclipse Lug-Sole Chelsea Boots",
+        "category": "Footwear",
+        "price": 8990,
+        "old_price": 11490,
+        "rating": 4.9,
+        "stock": 5,
+        "tag": "Trending",
+        "sizes": ["40", "41", "42", "43", "44"],
+        "image": "https://images.unsplash.com/photo-1638247025967-b4e38f787b76?auto=format&fit=crop&w=900&q=80",
+        "description": "Water-resistant matte calf leather upper paired with an architectural Vibram-inspired vulcanized lug sole."
+    },
+    {
+        "id": "noir-006",
+        "name": "Stratos Minimalist Court Sneakers",
+        "category": "Footwear",
+        "price": 6790,
+        "old_price": 8200,
+        "rating": 4.8,
+        "stock": 12,
+        "tag": "New",
+        "sizes": ["40", "41", "42", "43", "44"],
+        "image": "https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=80",
+        "description": "Low-profile Italian nappa leather sneaker with tonal waxed laces and memory-foam insole."
+    },
+    {
+        "id": "noir-007",
+        "name": "Chronos Matte Black Automatic Watch",
+        "category": "Accessories",
+        "price": 16490,
+        "old_price": 19990,
+        "rating": 5.0,
+        "stock": 2,
+        "tag": "Collector",
+        "sizes": ["One Size"],
+        "image": "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80",
+        "description": "40mm brushed PVD titanium case, sapphire crystal glass, and Swiss-grade automatic movement with 50m water resistance."
+    },
+    {
+        "id": "noir-008",
+        "name": "Solstice Acetate Sculpted Sunglasses",
+        "category": "Accessories",
+        "price": 3890,
+        "old_price": 4990,
+        "rating": 4.7,
+        "stock": 14,
+        "tag": "Trending",
+        "sizes": ["One Size"],
+        "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=80",
+        "description": "Hand-polished Mazzucchelli cellulose acetate frame with UV400 polarized smoky gradient lenses."
+    },
+    {
+        "id": "noir-009",
+        "name": "Nocturne Oud & Smoked Cedar EDP",
+        "category": "Fragrance",
+        "price": 5490,
+        "old_price": 6800,
+        "rating": 4.9,
+        "stock": 6,
+        "tag": "Signature",
+        "sizes": ["50ml", "100ml"],
+        "image": "https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=900&q=80",
+        "description": "100ml Eau de Parfum. Top notes of black cardamom and bergamot layered over aged oud wood, ambergris, and vetiver."
+    },
+    {
+        "id": "noir-010",
+        "name": "Kuro Studio Wireless ANC Headphones",
+        "category": "Tech",
+        "price": 13990,
+        "old_price": 16990,
+        "rating": 4.9,
+        "stock": 3,
+        "tag": "Tech Luxe",
+        "sizes": ["One Size"],
+        "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80",
+        "description": "Anodized aluminum earcups with hybrid adaptive noise cancellation, lossless USB-C audio, and 48-hour battery endurance."
+    }
+]
+
 
 def format_inr(amount: int) -> str:
     return f"₹{amount:,}"
@@ -21,8 +154,10 @@ def format_inr(amount: int) -> str:
 
 @st.cache_data
 def load_products():
-    with open(DATA_PATH, "r", encoding="utf-8") as f:
-        return json.load(f)
+    if DATA_PATH.exists():
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            return json.load(f)
+    return DEFAULT_PRODUCTS
 
 
 if "products" not in st.session_state:
@@ -184,7 +319,7 @@ with st.sidebar:
             st.rerun()
     else:
         with st.form("demo_login"):
-            acc_name = st.text_input("Your Name", placeholder="Priyanshu Jha")
+            acc_name = st.text_input("Your Name", placeholder="Anish Raj")
             acc_role = st.selectbox("Demo Role", ["customer", "admin"])
             if st.form_submit_button("Sign In", use_container_width=True):
                 if acc_name.strip():
